@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LunaBSD Software's icon: a parcel on a parchment tile (the same tile as
+     LunaBSD Hello's), so it shows on dark panels too. Colours are the
+     installer's: parchment #D1CDB7, ink #454138. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<rect x="8" y="8" width="240" height="240" rx="44" fill="#D1CDB7"/>
+<g stroke="#454138" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+<path d="M128 132 L198 92 L198 172 L128 212 Z" fill="#454138"/>
+<path d="M128 132 L58 92 L58 172 L128 212 Z" fill="none"/>
+<path d="M128 52 L198 92 L128 132 L58 92 Z" fill="none"/>
+<path d="M93 72 L163 112" fill="none"/>
+</g>
+</svg>

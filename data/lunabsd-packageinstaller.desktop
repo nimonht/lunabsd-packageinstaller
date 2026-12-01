@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LunaBSD Software
+GenericName=Software installer
+Comment=Find, install and remove software
+Exec=lunabsd-packageinstaller
+Icon=lunabsd-packageinstaller
+Terminal=false
+Categories=Settings;PackageManager;
+Keywords=software;apps;applications;install;uninstall;remove;packages;pkg;store;

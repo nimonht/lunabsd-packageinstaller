@@ -1,0 +1,139 @@
+# LunaBSD's picks: the curated list the installer's first page shows.
+#
+# It is compiled into the program (include_str! in src/catalog.rs), so a
+# change here needs a new build. CI checks every name against FreeBSD 15's
+# real package catalogues (both branches, quarterly and latest):
+# `lunabsd-packageinstaller --check-apps` fails when a pick is missing from
+# either, so a name that does not exist cannot be merged.
+#
+# Layout: one [[category]] per heading, in the order shown, each with a
+# `title` and its `apps`; every app is an inline table (on one line) with
+#   pkg    the exact FreeBSD package name (pkg search -x '^NAME$'), not a port
+#          origin
+#   title  the name people know the program by
+#   text   one plain sentence for someone who has never used it
+#
+# Rules for a pick: it is a program that works as soon as it is installed
+# (no service to start, no group to join, no kernel module to load, no game
+# data to fetch by hand) and it runs on FreeBSD 15 on amd64. Nothing the
+# helper protects (lunabsd-helper's PROTECTED list) belongs here.
+
+[[category]]
+title = "Internet"
+apps = [
+  { pkg = "firefox", title = "Firefox", text = "A fast, popular web browser." },
+  { pkg = "chromium", title = "Chromium", text = "An open-source web browser, quick with heavy web apps." },
+  { pkg = "falkon", title = "Falkon", text = "A light, simple web browser from the KDE project." },
+  { pkg = "thunderbird", title = "Thunderbird", text = "Read and write email, and keep your calendar and contacts, in one place." },
+  { pkg = "qbittorrent", title = "qBittorrent", text = "Download large files with BitTorrent." },
+  { pkg = "filezilla", title = "FileZilla", text = "Move files to and from a web server or another computer over FTP or SFTP." },
+  { pkg = "telegram-desktop", title = "Telegram", text = "The Telegram messaging app for your desktop." },
+  { pkg = "remmina", title = "Remmina", text = "See and control another computer's screen from this one." },
+]
+
+[[category]]
+title = "Office and notes"
+apps = [
+  { pkg = "libreoffice", title = "LibreOffice", text = "Documents, spreadsheets and presentations; it opens and saves the common office file formats." },
+  { pkg = "okular", title = "Okular", text = "Read PDF files, e-books and other documents." },
+  { pkg = "calibre", title = "calibre", text = "Keep your e-book library in order, read your books and convert them between formats." },
+  { pkg = "xournalpp", title = "Xournal++", text = "Write and draw by hand and mark up PDF files; good with a pen tablet." },
+  { pkg = "zim", title = "Zim", text = "Keep notes and to-do lists as linked pages, like a small personal wiki." },
+  { pkg = "anki", title = "Anki", text = "Flash cards that help you remember what you learn, such as words in a new language." },
+  { pkg = "gnucash", title = "GnuCash", text = "Keep track of your money: accounts, bills and budgets." },
+  { pkg = "qalculate-qt", title = "Qalculate!", text = "A calculator that also converts units and solves equations." },
+]
+
+[[category]]
+title = "Graphics and photos"
+apps = [
+  { pkg = "gimp", title = "GIMP", text = "Edit photos and paint pictures." },
+  { pkg = "krita", title = "Krita", text = "Digital painting and drawing, made for artists." },
+  { pkg = "inkscape", title = "Inkscape", text = "Draw logos and illustrations that stay sharp at any size." },
+  { pkg = "blender4", title = "Blender", text = "Make 3D models, animations and films." },
+  { pkg = "darktable", title = "darktable", text = "Develop and organise photos taken in RAW format." },
+  { pkg = "scribus", title = "Scribus", text = "Lay out brochures, magazines and posters for print." },
+  { pkg = "gwenview", title = "Gwenview", text = "Look through your pictures and make quick fixes such as crop and rotate." },
+  { pkg = "kolourpaint", title = "KolourPaint", text = "A simple drawing program for quick sketches and touch-ups." },
+]
+
+[[category]]
+title = "Sound and video"
+apps = [
+  { pkg = "vlc", title = "VLC", text = "Plays almost any video or music file." },
+  { pkg = "mpv", title = "mpv", text = "A small, fast video player that you control with the keyboard." },
+  { pkg = "obs-studio", title = "OBS Studio", text = "Record videos and stream live to the internet." },
+  { pkg = "kdenlive", title = "Kdenlive", text = "Cut and edit your own videos." },
+  { pkg = "handbrake", title = "HandBrake", text = "Turn a video into a smaller file or another format." },
+  { pkg = "audacity", title = "Audacity", text = "Record and edit sound." },
+  { pkg = "strawberry", title = "Strawberry", text = "Play and organise your music collection." },
+  { pkg = "elisa", title = "Elisa", text = "A simple music player from the KDE project." },
+  { pkg = "musescore", title = "MuseScore", text = "Write, play back and print sheet music." },
+]
+
+[[category]]
+title = "Games"
+apps = [
+  { pkg = "supertuxkart", title = "SuperTuxKart", text = "A cheerful kart racing game; play alone or with friends." },
+  { pkg = "supertux2", title = "SuperTux", text = "A jump-and-run game in the style of Super Mario." },
+  { pkg = "luanti", title = "Luanti", text = "Build and explore blocky worlds, alone or online; it used to be called Minetest." },
+  { pkg = "0ad", title = "0 A.D.", text = "A strategy game set in ancient times: build a city and lead an army." },
+  { pkg = "openttd", title = "OpenTTD", text = "Build and run a transport company with trains, buses, ships and planes." },
+  { pkg = "wesnoth", title = "Battle for Wesnoth", text = "A fantasy strategy game with turn-based battles and many campaigns." },
+  { pkg = "widelands", title = "Widelands", text = "A relaxed game where you build up a settlement and its trade." },
+  { pkg = "xonotic", title = "Xonotic", text = "A fast first-person shooter with online play." },
+  { pkg = "prismlauncher", title = "Prism Launcher", text = "A launcher for Minecraft: Java Edition; you need your own Minecraft account." },
+  { pkg = "kpat", title = "KPatience", text = "Solitaire card games, many kinds in one program." },
+]
+
+[[category]]
+title = "Programming"
+apps = [
+  { pkg = "kate", title = "Kate", text = "A friendly text and code editor from KDE." },
+  { pkg = "geany", title = "Geany", text = "A small, quick editor for writing code." },
+  { pkg = "qtcreator", title = "Qt Creator", text = "A development environment for C++ and for programs that use Qt." },
+  { pkg = "kdevelop", title = "KDevelop", text = "A development environment for C++, Python and PHP." },
+  { pkg = "git", title = "Git", text = "Keep track of changes to your code and share it with others." },
+  { pkg = "python3", title = "Python", text = "The Python programming language." },
+  { pkg = "node", title = "Node.js", text = "Run JavaScript programs outside a web browser." },
+  { pkg = "rust", title = "Rust", text = "The Rust programming language, with its build tool cargo." },
+  { pkg = "go", title = "Go", text = "The Go programming language." },
+]
+
+[[category]]
+title = "System tools"
+apps = [
+  { pkg = "dolphin", title = "Dolphin", text = "KDE's file manager." },
+  { pkg = "thunar", title = "Thunar", text = "A light file manager." },
+  { pkg = "konsole", title = "Konsole", text = "A terminal window for typing commands." },
+  { pkg = "ark", title = "Ark", text = "Open and make zip, tar and other archive files." },
+  { pkg = "kcalc", title = "KCalc", text = "A calculator, simple or scientific." },
+  { pkg = "filelight", title = "Filelight", text = "See what is using the space on your disk, as a colourful chart." },
+  { pkg = "btop", title = "btop", text = "Watch what your computer is busy with: processor, memory, disk and network, in a terminal." },
+  { pkg = "htop", title = "htop", text = "A list of the running programs and how much each one uses, in a terminal." },
+]
+
+[[category]]
+title = "Passwords and backups"
+apps = [
+  { pkg = "keepassxc", title = "KeePassXC", text = "Keeps your passwords in one encrypted file, locked with a single password." },
+  { pkg = "kleopatra", title = "Kleopatra", text = "Manage encryption keys and encrypt or sign files and email." },
+  { pkg = "nextcloudclient", title = "Nextcloud desktop", text = "Keep a folder in sync with your Nextcloud server." },
+  { pkg = "grsync", title = "Grsync", text = "A simple window for copying folders and making backups." },
+  { pkg = "luckybackup", title = "luckyBackup", text = "Make backups of your folders and keep them up to date." },
+  { pkg = "kbackup", title = "KBackup", text = "Back up folders into archive files." },
+  { pkg = "restic", title = "restic", text = "A backup tool for the terminal that keeps encrypted, space-saving backups." },
+]
+
+[[category]]
+title = "Learning and making"
+apps = [
+  { pkg = "stellarium", title = "Stellarium", text = "A planetarium on your screen: see the night sky from anywhere." },
+  { pkg = "marble", title = "Marble", text = "A desktop globe and atlas." },
+  { pkg = "gcompris-qt", title = "GCompris", text = "Learning games and activities for children." },
+  { pkg = "tuxpaint", title = "Tux Paint", text = "A drawing program made for young children." },
+  { pkg = "ktouch", title = "KTouch", text = "Learn to type faster with a typing tutor." },
+  { pkg = "kalzium", title = "Kalzium", text = "The periodic table of the elements, with details for each." },
+  { pkg = "openscad", title = "OpenSCAD", text = "Design 3D objects by writing code; good for parts you want to 3D-print." },
+  { pkg = "kicad", title = "KiCad", text = "Design electronic circuits and circuit boards." },
+]

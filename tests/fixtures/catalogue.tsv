@@ -1,0 +1,107 @@
+firefox	140.0.1_1,2	www/firefox	268400000	https://www.mozilla.org/firefox/	Web browser
+chromium	138.0.7204.100	www/chromium	412000000	https://www.chromium.org/	Web browser based on Blink
+falkon	25.04.3	www/falkon	14300000	https://www.falkon.org/	Web browser based on QtWebEngine
+thunderbird	140.0_1	mail/thunderbird	290000000	https://www.thunderbird.net/	Thunderbird is standalone mail and news that stands above
+qbittorrent	5.1.2	net-p2p/qbittorrent	31500000	https://www.qbittorrent.org/	Bittorrent client using Qt and libtorrent-rasterbar
+filezilla	3.69.0	ftp/filezilla	24200000	https://filezilla-project.org/	Fast and reliable FTP, FTPS and SFTP client
+telegram-desktop	5.16.4	net-im/telegram-desktop	163000000	https://desktop.telegram.org/	Telegram Desktop messaging app
+remmina	1.4.40	net/remmina	8900000	https://remmina.org/	GTK+ remote desktop client
+libreoffice	25.2.4	editors/libreoffice	1240000000	https://www.libreoffice.org/	Full-featured office productivity suite that provides a word processor
+okular	25.04.3	graphics/okular	21700000	https://okular.kde.org/	KDE universal document viewer
+calibre	8.5.0	deskutils/calibre	338000000	https://calibre-ebook.com/	E-book viewer, editor and converter
+xournalpp	1.2.7	deskutils/xournalpp	12800000	https://xournalpp.github.io/	Handwriting notetaking software with PDF annotation support
+zim	0.76.3	deskutils/zim	9700000	https://zim-wiki.org/	Graphical text editor used to maintain a collection of wiki pages
+anki	25.02.5	misc/anki	151000000	https://apps.ankiweb.net/	Intelligent spaced-repetition flashcard program
+gnucash	5.11	finance/gnucash	104000000	https://www.gnucash.org/	Personal and small-business financial-accounting software
+qalculate-qt	5.5.1	math/qalculate-qt	6100000	https://qalculate.github.io/	Qt interface for Qalculate!, a multi-purpose calculator
+gimp	3.0.4_1	graphics/gimp	525	https://www.gimp.org/	Meta-port for the GNU Image Manipulation Program
+krita	5.2.11	graphics/krita	268000000	https://krita.org/	Sketching and painting program
+inkscape	1.4.2	graphics/inkscape	142000000	https://inkscape.org/	Vector graphics editor
+blender4	4.4.3	graphics/blender4	612000000	https://www.blender.org/	Very fast and versatile 3D modeller/renderer
+darktable	5.2.0	graphics/darktable	98500000	https://www.darktable.org/	Virtual light-table and darkroom for photographers
+scribus	1.6.4	print/scribus	117000000	https://www.scribus.net/	Page layout program
+gwenview	25.04.3	graphics/gwenview	8800000	https://apps.kde.org/gwenview/	Image viewer for KDE
+kolourpaint	25.04.3	graphics/kolourpaint	3900000	https://apps.kde.org/kolourpaint/	Easy-to-use paint program for KDE
+flameshot	13.0.1	graphics/flameshot	6400000	https://flameshot.org/	Powerful yet simple to use screenshot software
+vlc	3.0.21_9	multimedia/vlc	118000000	https://www.videolan.org/vlc/	Multimedia player and streaming server
+mpv	0.40.0_3	multimedia/mpv	7200000	https://mpv.io/	Free and open-source general-purpose video player
+obs-studio	31.1.1	multimedia/obs-studio	145000000	https://obsproject.com/	Software for video recording and live streaming
+kdenlive	25.04.3	multimedia/kdenlive	31000000	https://kdenlive.org/	KDE non-linear video editor
+handbrake	1.9.2	multimedia/handbrake	42000000	https://handbrake.fr/	Versatile DVD ripper and video transcoder
+audacity	3.7.4	audio/audacity	60300000	https://www.audacityteam.org/	Audio editing software
+strawberry	1.2.12	audio/strawberry	11800000	https://www.strawberrymusicplayer.org/	Music player and music collection organizer
+elisa	25.04.3	audio/elisa	9500000	https://apps.kde.org/elisa/	Simple music player from KDE
+musescore	4.5.2	audio/musescore	96000000	https://musescore.org/	Music composition and notation software
+supertuxkart	1.4_6	games/supertuxkart	548000000	https://supertuxkart.net/	3D open-source arcade racer with a variety characters and tracks
+supertux2	0.6.3_8	games/supertux2	187000000	https://www.supertux.org/	Classic 2D jump'n run sidescroller game in a style similar to SMB
+luanti	5.12.0	games/luanti	21000000	https://www.luanti.org/	Multiplayer infinite-world block sandbox, formerly Minetest
+0ad	0.27.1	games/0ad	1190000000	https://play0ad.com/	Real-time strategy game of ancient warfare
+openttd	14.1	games/openttd	33400000	https://www.openttd.org/	Open source clone of the Microprose game Transport Tycoon Deluxe
+wesnoth	1.18.4	games/wesnoth	1050000000	https://www.wesnoth.org/	Fantasy turn-based strategy game
+widelands	1.2.1	games/widelands	721000000	https://www.widelands.org/	Real-time strategy game similar to Settlers II
+xonotic	0.8.6	games/xonotic	1760000000	https://xonotic.org/	Fast-paced first-person shooter
+prismlauncher	9.4	games/prismlauncher	19700000	https://prismlauncher.org/	Custom launcher for Minecraft
+kpat	25.04.3	games/kpat	11300000	https://apps.kde.org/kpat/	Klondike, Spider and other patience card games for KDE
+kate	25.04.3	editors/kate	18200000	https://kate-editor.org/	Multi-document, multi-view text editor for KDE
+geany	2.0_3	editors/geany	5100000	https://www.geany.org/	Fast and lightweight IDE
+qtcreator	16.0.2	devel/qtcreator	263000000	https://www.qt.io/product/development-tools	Qt Creator IDE
+kdevelop	25.04.3	devel/kdevelop	43000000	https://kdevelop.org/	Plugin extensible IDE for KDE
+git	2.50.1	devel/git	52400000	https://git-scm.com/	Distributed source code management tool
+git-lfs	3.7.0	devel/git-lfs	11000000	https://git-lfs.com/	Git extension for versioning large files
+git-gui	2.50.1	devel/git-gui	3300000	https://git-scm.com/	Graphical user interface for Git
+gitui	0.27.0	devel/gitui	7800000	https://github.com/gitui-org/gitui	Terminal UI for git
+lazygit	0.52.0	devel/lazygit	24300000	https://github.com/jesseduffield/lazygit	Simple terminal UI for git commands
+tig	2.5.12	devel/tig	1900000	https://jonas.github.io/tig/	Text-mode interface for git
+py311-GitPython	3.1.44	devel/py-gitpython@py311	1700000	https://github.com/gitpython-developers/GitPython	Python Git Library
+python3	3.11_4	lang/python3	335	https://www.python.org/	Meta-port for the Python interpreter 3.x
+python311	3.11.13	lang/python311	64500000	https://www.python.org/	Interpreted object-oriented programming language
+node	24.3.0	www/node	507	https://nodejs.org/	V8 JavaScript for client and server (meta port)
+rust	1.88.0	lang/rust	771000000	https://www.rust-lang.org/	Language with a focus on memory safety and concurrency
+go	1.24.4,2	lang/go	527	https://go.dev/	Meta-port for the default version of the Go programming language
+vscode	1.101.2	editors/vscode	402000000	https://code.visualstudio.com/	Editor for building and debugging modern web and cloud applications
+vim	9.1.1500	editors/vim	39700000	https://www.vim.org/	Improved version of the vi editor
+neovim	0.11.2	editors/neovim	32100000	https://neovim.io/	Vim-fork focused on extensibility and usability
+emacs	30.1_3,3	editors/emacs	98400000	https://www.gnu.org/software/emacs/	GNU editing macros
+nano	8.5	editors/nano	2900000	https://www.nano-editor.org/	Nano's ANOTHER editor, an enhanced free Pico clone
+dolphin	25.04.3	x11-fm/dolphin	15900000	https://apps.kde.org/dolphin/	KDE file manager
+thunar	4.20.3	x11-fm/thunar	4600000	https://docs.xfce.org/xfce/thunar/start	Xfce file manager
+konsole	25.04.3	x11/konsole	11700000	https://apps.kde.org/konsole/	KDE terminal emulator
+ark	25.04.3	archivers/ark	6200000	https://apps.kde.org/ark/	KDE archiving tool
+kcalc	25.04.3	math/kcalc	3400000	https://apps.kde.org/kcalc/	KDE calculator
+filelight	25.04.3	sysutils/filelight	2600000	https://apps.kde.org/filelight/	KDE tool to visualize disk usage
+btop	1.4.3	sysutils/btop	2300000	https://github.com/aristocratos/btop	Resource monitor that shows usage and stats
+htop	3.4.1	sysutils/htop	330000	https://htop.dev/	Better top(1) - interactive process viewer
+keepassxc	2.7.10_1	security/keepassxc	21800000	https://keepassxc.org/	Cross-platform community-driven port of Keepass password manager
+kleopatra	25.04.3	security/kleopatra	13600000	https://apps.kde.org/kleopatra/	KDE certificate manager and unified crypto GUI
+nextcloudclient	3.16.7	deskutils/nextcloudclient	38900000	https://nextcloud.com/	Nextcloud desktop synchronization client
+grsync	1.3.1	net/grsync	1000000	https://www.opbyte.it/grsync/	GTK+ frontend for rsync
+luckybackup	0.5.0_7	sysutils/luckybackup	3200000	https://luckybackup.sourceforge.net/	Backup and sync tool
+kbackup	25.04.3	sysutils/kbackup	1400000	https://apps.kde.org/kbackup/	Back up your data
+restic	0.18.0	sysutils/restic	31000000	https://restic.net/	Fast, secure, efficient backup program
+stellarium	25.1	astro/stellarium	277000000	https://stellarium.org/	Free open source planetarium
+marble	25.04.3	astro/marble	41300000	https://apps.kde.org/marble/	Virtual globe and world atlas
+gcompris-qt	25.1	games/gcompris-qt	724000000	https://gcompris.net/	Educational software suite for children
+tuxpaint	0.9.35	graphics/tuxpaint	27600000	https://tuxpaint.org/	Drawing program for young children
+ktouch	25.04.3	misc/ktouch	11000000	https://apps.kde.org/ktouch/	KDE touch typing tutor
+kalzium	25.04.3	science/kalzium	23800000	https://apps.kde.org/kalzium/	KDE periodic table of the elements
+openscad	2021.01_12	cad/openscad	39100000	https://openscad.org/	Solid 3D CAD modeller
+kicad	9.0.3	cad/kicad	1350000000	https://www.kicad.org/	Electronic schematic and PCB design software
+lynx	2.9.2	www/lynx	5300000	https://lynx.invisible-island.net/	Non-graphical, text-based World-Wide Web client
+w3m	0.5.3.20240510	www/w3m	4700000	https://github.com/tats/w3m	Pager with WWW capability
+qutebrowser	3.5.1	www/qutebrowser	18400000	https://qutebrowser.org/	Keyboard-driven, vim-like browser based on PyQt
+epiphany	48.3	www/epiphany	12500000	https://wiki.gnome.org/Apps/Web	GNOME web browser
+ffmpeg	7.1.1_5,1	multimedia/ffmpeg	35900000	https://ffmpeg.org/	Realtime audio/video encoder/converter and streaming server
+curl	8.14.1	ftp/curl	2800000	https://curl.se/	Command line tool and library for transferring data with URLs
+wget	1.25.0	ftp/wget	3900000	https://www.gnu.org/software/wget/	Retrieve files from the Net via HTTP(S) and FTP
+qt6-base	6.9.1_1	devel/qt6-base	118000000	https://www.qt.io/	Qt base libraries
+libgit2	1.9.1	devel/libgit2	2400000	https://libgit2.org/	Portable C implementation of the Git core methods
+plasma6-plasma	6.4.2	x11/plasma6-plasma	2100	https://kde.org/plasma-desktop/	Meta-port for KDE Plasma 6 desktop
+plasma6-plasma-desktop	6.4.2	x11/plasma6-plasma-desktop	40800000	https://kde.org/plasma-desktop/	KDE Plasma 6 desktop
+plasma6-kwin	6.4.2	x11-wm/plasma6-kwin	31900000	https://kde.org/plasma-desktop/	KDE Plasma 6 window manager
+hyprland	0.49.0	x11-wm/hyprland	13100000	https://hypr.land/	Dynamic tiling Wayland compositor
+lunabsd-helper	0.1.0	sysutils/lunabsd-helper	24000	https://github.com/nimonht/lunabsd-setup	The root helper of LunaBSD's apps
+lunabsd-hello	0.1.0	sysutils/lunabsd-hello	4100000	https://github.com/nimonht/lunabsd-hello	LunaBSD's welcome app
+lunabsd-packageinstaller	0.1.0	sysutils/lunabsd-packageinstaller	5000000	https://github.com/nimonht/lunabsd-packageinstaller	LunaBSD's software installer
+pkg	2.2.2	ports-mgmt/pkg	36500000	https://github.com/freebsd/pkg	Package manager
+doas	6.8.2_1	security/doas	92000	https://github.com/Duncaen/OpenDoas	Portable version of OpenBSD's doas command
+dbus	1.14.10_5,1	devel/dbus	2500000	https://dbus.freedesktop.org/	Message bus system for inter-application communication

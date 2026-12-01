@@ -1,0 +1,182 @@
+name: CI
+
+# The data files are checked on a Linux runner. The program is built and tested on
+# FreeBSD 15.1 against the Qt and the package catalogue of each package
+# branch (KDE-only installations use quarterly, the live image and the rest
+# latest): it must build, every pick of data/apps.toml must be in the real
+# catalogue, and --self-test must pass off screen, as root and as an
+# ordinary user, the way the program runs on a desktop.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The menu entry is valid
+        run: |
+          sudo apt-get install -y -qq desktop-file-utils > /dev/null
+          desktop-file-validate data/lunabsd-packageinstaller.desktop
+
+      - name: The icon is an SVG
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("data/lunabsd-packageinstaller.svg").getroot()
+          assert root.tag == "{http://www.w3.org/2000/svg}svg", root.tag
+          print("svg", root.get("width"), "x", root.get("height"))
+          PY
+
+      - name: The picks list parses
+        run: |
+          python3 - <<'PY'
+          import re, tomllib
+          with open("data/apps.toml", "rb") as f:
+              data = tomllib.load(f)
+          cats = data["category"]
+          assert 6 <= len(cats) <= 9, f"{len(cats)} categories"
+          seen = set()
+          for c in cats:
+              assert c["title"].strip(), "a category without a title"
+              assert 4 <= len(c["apps"]) <= 10, f'{c["title"]}: {len(c["apps"])} apps'
+              for a in c["apps"]:
+                  assert set(a) == {"pkg", "title", "text"}, a
+                  # the name pattern the program and lunabsd-helper accept
+                  assert re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", a["pkg"]), a["pkg"]
+                  assert a["title"].strip() and a["text"].strip(), a
+                  assert a["pkg"] not in seen, f'{a["pkg"]} is listed twice'
+                  seen.add(a["pkg"])
+          print(len(cats), "categories,", len(seen), "picks")
+          PY
+
+      - name: What lunabsd-pkg packages is there
+        run: |
+          test -f Cargo.toml
+          test -f Cargo.lock
+          test -f data/lunabsd-packageinstaller.desktop
+          test -f data/lunabsd-packageinstaller.svg
+
+  freebsd:
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [quarterly, latest]
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ matrix.branch }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build and test on FreeBSD 15.1 (${{ matrix.branch }})
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "15.1"
+          usesh: true
+          mem: 8192
+          envs: "BRANCH"
+          prepare: |
+            mkdir -p /usr/local/etc/pkg/repos
+            # as lunabsd-setup's stages/base.sh: FreeBSD 15's repository names
+            printf 'FreeBSD-ports: { url: "pkg+https://pkg.FreeBSD.org/${ABI}/%s" }\n' "$BRANCH" > /usr/local/etc/pkg/repos/FreeBSD.conf
+            env ASSUME_ALWAYS_YES=yes pkg bootstrap -f > /dev/null
+            pkg update -f
+            pkg install -y rust qt6-base qt6-declarative pkgconf
+            pkg install -y plex-ttf dejavu || pkg install -y dejavu
+          run: |
+            set -eu
+            pkg query '%n %v' rust qt6-base qt6-declarative
+            QMAKE=$(ls /usr/local/lib/qt6/bin/qmake /usr/local/bin/qmake6 2> /dev/null | head -1)
+            echo "QMAKE=$QMAKE ($($QMAKE -query QT_VERSION))"
+            export QMAKE
+
+            # Built outside the checkout, in a folder every user can read:
+            # the program is also run as an ordinary user below.
+            CARGO_TARGET_DIR=/var/tmp/pi-target
+            export CARGO_TARGET_DIR
+            BIN=$CARGO_TARGET_DIR/release/lunabsd-packageinstaller
+
+            cargo build --release --locked
+            ls -l "$BIN"
+            cargo test --release --locked
+
+            # What the program relies on, so a problem in QML shows up here
+            BAD='TypeError|ReferenceError|is not a function|is not installed|failed to load|Unable to assign|Binding loop|not defined|Cannot (read|assign|call|set|find)'
+            export QT_QPA_PLATFORM=offscreen
+
+            echo "== --check-apps: every pick is in this branch's catalogue"
+            echo "catalogue: $(pkg rquery -a '%n' | wc -l | tr -d ' ') packages"
+            rc=0
+            "$BIN" --check-apps > check-apps.log 2>&1 || rc=$?
+            cat check-apps.log
+            echo "exit $rc"
+            if [ "$rc" -ne 0 ]; then exit 1; fi
+            grep -q 'all .* picks are in the catalogue' check-apps.log
+
+            echo "== --self-test as root, the real catalogue"
+            rc=0
+            timeout 180 "$BIN" --self-test > selftest-root.log 2>&1 || rc=$?
+            cat selftest-root.log
+            echo "exit $rc"
+            if [ "$rc" -ne 0 ]; then exit 1; fi
+            grep -q 'SELF-TEST OK' selftest-root.log
+            if grep -E "$BAD" selftest-root.log; then exit 1; fi
+
+            echo "== --self-test as an ordinary user, the real catalogue"
+            pw useradd probe -m -s /bin/sh
+            RT=/var/tmp/pi-runtime
+            install -d -m 700 -o probe -g probe "$RT"
+            rc=0
+            su probe -c "cd /var/tmp && XDG_RUNTIME_DIR=$RT QT_QPA_PLATFORM=offscreen timeout 180 $BIN --self-test" > selftest-user.log 2>&1 || rc=$?
+            cat selftest-user.log
+            echo "exit $rc"
+            if [ "$rc" -ne 0 ]; then exit 1; fi
+            grep -q 'SELF-TEST OK' selftest-user.log
+            if grep -E "$BAD" selftest-user.log; then exit 1; fi
+
+            echo "== --check-apps as an ordinary user: reading the catalogue needs no root"
+            rc=0
+            su probe -c "cd /var/tmp && XDG_RUNTIME_DIR=$RT QT_QPA_PLATFORM=offscreen $BIN --check-apps" > check-apps-user.log 2>&1 || rc=$?
+            cat check-apps-user.log
+            echo "exit $rc"
+            if [ "$rc" -ne 0 ]; then exit 1; fi
+
+            echo "== --self-test with the stand-in pkg (tests/fixtures): the same checks on known data"
+            chmod +x tests/fake-pkg.sh
+            rc=0
+            LUNABSD_PI_PKG="$PWD/tests/fake-pkg.sh" timeout 180 "$BIN" --self-test > selftest-fake.log 2>&1 || rc=$?
+            cat selftest-fake.log
+            echo "exit $rc"
+            if [ "$rc" -ne 0 ]; then exit 1; fi
+            grep -q 'SELF-TEST OK' selftest-fake.log
+            if grep -E "$BAD" selftest-fake.log; then exit 1; fi
+
+            echo "== --screenshots: every page, off screen"
+            mkdir -p "shots/$BRANCH"
+            rc=0
+            QT_QUICK_BACKEND=software timeout 180 "$BIN" --screenshots "shots/$BRANCH" > shots.log 2>&1 || rc=$?
+            cat shots.log
+            n=$(ls "shots/$BRANCH" | wc -l | tr -d ' ')
+            echo "screenshots: exit $rc, $n pictures"
+            ls "shots/$BRANCH"
+            if [ "$rc" -ne 0 ]; then exit 1; fi
+            # exactly these eight (a page that breaks would stop the series early)
+            if [ "$n" -ne 8 ]; then echo "expected 8 pictures"; exit 1; fi
+            for f in 1-picks 2-search 3-installed 4-details 5-remove 6-remove-also 7-remove-protected 8-remove-error; do
+              if [ ! -s "shots/$BRANCH/$f.png" ]; then echo "missing $f.png"; exit 1; fi
+            done
+            if grep -E "$BAD" shots.log; then exit 1; fi
+
+      - name: The pages, as pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: software-pages-${{ matrix.branch }}
+          path: shots/
+          if-no-files-found: ignore
