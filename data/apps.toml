@@ -27,7 +27,6 @@ apps = [
   { pkg = "thunderbird", title = "Thunderbird", text = "Read and write email, and keep your calendar and contacts, in one place." },
   { pkg = "qbittorrent", title = "qBittorrent", text = "Download large files with BitTorrent." },
   { pkg = "filezilla", title = "FileZilla", text = "Move files to and from a web server or another computer over FTP or SFTP." },
-  { pkg = "telegram-desktop", title = "Telegram", text = "The Telegram messaging app for your desktop." },
   { pkg = "remmina", title = "Remmina", text = "See and control another computer's screen from this one." },
 ]
 

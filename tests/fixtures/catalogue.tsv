@@ -4,7 +4,6 @@ falkon	25.04.3	www/falkon	14300000	https://www.falkon.org/	Web browser based on 
 thunderbird	140.0_1	mail/thunderbird	290000000	https://www.thunderbird.net/	Thunderbird is standalone mail and news that stands above
 qbittorrent	5.1.2	net-p2p/qbittorrent	31500000	https://www.qbittorrent.org/	Bittorrent client using Qt and libtorrent-rasterbar
 filezilla	3.69.0	ftp/filezilla	24200000	https://filezilla-project.org/	Fast and reliable FTP, FTPS and SFTP client
-telegram-desktop	5.16.4	net-im/telegram-desktop	163000000	https://desktop.telegram.org/	Telegram Desktop messaging app
 remmina	1.4.40	net/remmina	8900000	https://remmina.org/	GTK+ remote desktop client
 libreoffice	25.2.4	editors/libreoffice	1240000000	https://www.libreoffice.org/	Full-featured office productivity suite that provides a word processor
 okular	25.04.3	graphics/okular	21700000	https://okular.kde.org/	KDE universal document viewer
